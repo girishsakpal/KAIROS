@@ -1,27 +1,45 @@
-# Environments
+# Environments and secrets
 .env
+.env.*
+!.env.example
 venv/
 env1/
 .env1/
 .venv/
+
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
+# Data. Never commit raw or third-party data (KKBox terms forbid redistribution).
 data/raw/*
 !data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/kkbox/
+*.parquet
+*.duckdb
 
+# Experiment tracking and trained binaries (regenerate with the train commands)
 mlruns/
+mlartifacts/
 mlflow.db
+*.joblib
 
+# BI binaries
 dashboards/powerbi/*.pbix
 dashboards/tableau/*.twbx
 
+# Editors / OS
 .DS_Store
 .vscode/
 .idea/
-
-.pytest_cache/
-
-*.joblib

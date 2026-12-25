@@ -22,6 +22,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,13 +60,16 @@ FEATURES = {
     "num__age": ("Customer age", "Demographic", "General retention check-in"),
 }
 def label(f):
-    if f in FEATURES: return FEATURES[f]
+    if f in FEATURES:
+        return FEATURES[f]
     clean = f.split("__", 1)[-1].replace("_", " ")
     return (clean.capitalize(), "Demographic" if f.startswith("cat__") else "Other", "General retention check-in")
 
 def parse_drivers(s):
-    try: return json.loads(s)
-    except Exception: return []
+    try:
+        return json.loads(s)
+    except Exception:
+        return []
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--predictions", default=None)

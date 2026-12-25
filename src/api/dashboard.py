@@ -107,8 +107,10 @@ def validation_payload(y, p, deciles=10, shap=None, tiebreak=None):
     thresholds = []
     for t in np.round(np.arange(0.0, 1.0001, 0.01), 2):
         pred = p >= t
-        tp = int((pred & (y == 1)).sum()); fp = int((pred & (y == 0)).sum())
-        fn = pos - tp; tn = neg - fp
+        tp = int((pred & (y == 1)).sum())
+        fp = int((pred & (y == 0)).sum())
+        fn = pos - tp
+        tn = neg - fp
         prec = tp / (tp + fp) if tp + fp else 0.0
         rec = tp / pos
         thresholds.append({"threshold": float(t), "tp": tp, "fp": fp, "fn": fn, "tn": tn,

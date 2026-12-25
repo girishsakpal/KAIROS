@@ -35,9 +35,10 @@ Usage:
 
 import argparse
 import os
+from datetime import date, timedelta
+
 import numpy as np
 import pandas as pd
-from datetime import date, timedelta
 
 RNG_SEED = 42
 TODAY = date(2026, 9, 16)  # anchor date for "today" in this synthetic world
@@ -129,7 +130,6 @@ def generate_fallback_customers(n: int, rng: np.random.Generator) -> pd.DataFram
 # ---------------------------------------------------------------------
 
 def build_customers_and_subscriptions(seed_df: pd.DataFrame, rng: np.random.Generator):
-    n = len(seed_df)
     signup_date = [TODAY - timedelta(days=int(t * 30.44) + int(rng.integers(0, 30)))
                    for t in seed_df["tenure_months"]]
 

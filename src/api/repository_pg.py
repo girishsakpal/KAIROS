@@ -45,8 +45,10 @@ class PostgresRepository:
     @classmethod
     def from_env(cls, reference_date, minconn=1, maxconn=8):
         import os
+
         from dotenv import load_dotenv
         from psycopg2.pool import ThreadedConnectionPool
+
         from ..db.load_to_postgres import ROOT, masked, normalize_url
         load_dotenv(ROOT / ".env")
         url = normalize_url(os.getenv("DATABASE_URL", ""))

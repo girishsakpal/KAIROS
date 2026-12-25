@@ -110,12 +110,15 @@ The web app includes:
 
 ## 9. Run the application
 
-You need Python and the packages listed in `requirements.txt`.
+You need Python 3.11 or newer. Dependencies are declared in `pyproject.toml`.
 
 From the repository root, run:
 
 ```powershell
-pip install -r requirements.txt
+pip install -e ".[db,ml,dev]"      # add ",lstm" only if you will train the LSTM
+pre-commit install                  # optional: lint on every commit
+ruff check .                        # lint
+python -m pytest                    # 109 tests, always on the CSV backend
 $env:KAIROS_REPOSITORY="csv"
 python -m src.api.app
 ```

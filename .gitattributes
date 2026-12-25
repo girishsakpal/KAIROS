@@ -1,0 +1,7 @@
+# Normalise line endings (repo mixes CRLF from Windows and LF).
+* text=auto
+*.sh text eol=lf
+*.pbix binary
+*.joblib binary
+*.keras binary
+*.png binary

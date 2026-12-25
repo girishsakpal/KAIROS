@@ -8,7 +8,6 @@ Supabase project is the real integration test; use --dry-run first and --verify-
     python -m unittest tests.test_db_loader -v
 """
 import csv
-import io
 import json
 import sys
 import tempfile

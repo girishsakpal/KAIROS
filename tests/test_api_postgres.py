@@ -27,7 +27,7 @@ import pandas as pd  # noqa: E402
 from src.api.app import create_app  # noqa: E402
 from src.api.check_parity import compare_apps, diff  # noqa: E402
 from src.api.repository_pg import PostgresRepository  # noqa: E402
-from tests.test_api import NOW, build_fixture  # noqa: E402
+from tests.test_api import build_fixture  # noqa: E402
 
 
 class OperationalError(Exception):
@@ -152,7 +152,8 @@ class TestPostgresRepositoryBehaviour(Base):
         calls = []
         orig = repo._rows
         repo._rows = lambda sql, params=(): (calls.append(sql), orig(sql, params))[1]
-        repo.snapshot_date("C1"); repo.snapshot_date("C1")
+        repo.snapshot_date("C1")
+        repo.snapshot_date("C1")
         self.assertEqual(sum("feature_snapshots" in c for c in calls), 1)
 
     def test_counts(self):

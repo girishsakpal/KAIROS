@@ -16,8 +16,8 @@ from .config import Config
 from .errors import register_error_handlers
 from .repository import CsvRepository
 from .routes import bp
-from .routes_recommend import bp as recommend_bp
 from .routes_dashboard import bp as dashboard_bp
+from .routes_recommend import bp as recommend_bp
 
 
 def create_app(overrides=None, repository=None):
